@@ -6,14 +6,20 @@
 <title>Marlborough Phenology Explorer (1865–2027) — Sarsen.org</title>
 <meta name="description" content="162 years of Marlborough, Wiltshire wildflower phenology (1865–2027): 545 scan-verified Victorian &amp; Edwardian flowering dates, 128-species flora, modern Wiltshire iNaturalist comparators, late-frost risk, and a live Spring 2027 forecaster." />
 <meta name="author" content="Tim Daw, Sarsen.org" />
+<link rel="canonical" href="https://timdaw37.github.io/marlborough-phenology/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232c6e49%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%274%27%20fill%3D%27%23fbbf24%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%279%27%20r%3D%273.5%27%20fill%3D%27%23ffffff%27%2F%3E%3Ccircle%20cx%3D%2722.5%27%20cy%3D%2713.8%27%20r%3D%273.5%27%20fill%3D%27%23ffffff%27%2F%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2721.5%27%20r%3D%273.5%27%20fill%3D%27%23ffffff%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2721.5%27%20r%3D%273.5%27%20fill%3D%27%23ffffff%27%2F%3E%3Ccircle%20cx%3D%279.5%27%20cy%3D%2713.8%27%20r%3D%273.5%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="en_GB" />
 <meta property="og:site_name" content="Sarsen.org — Wiltshire Phenology Archive" />
 <meta property="og:title" content="Marlborough, Wiltshire — 162-Year Phenology Explorer &amp; Spring 2027 Forecaster" />
 <meta property="og:description" content="Scan-verified 1865–1908 flowering records (Preston &amp; Mawley/Meyrick), 162-year Marlborough Spring Index, 128-species flora, modern Wiltshire iNaturalist comparison, and live Spring 2027 forecast." />
+<meta property="og:url" content="https://timdaw37.github.io/marlborough-phenology/" />
 <meta property="og:image" content="https://timdaw37.github.io/marlborough-phenology/charts/fig4_marlborough_162yr_spring_index.png" />
+<meta property="og:image:alt" content="Marlborough 162-year spring flowering index, 1865–2027" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Marlborough, Wiltshire — 162-Year Phenology Explorer &amp; Spring 2027 Forecaster" />
+<meta name="twitter:description" content="Scan-verified 1865–1908 flowering records, 162-year Marlborough Spring Index, 128-species flora, modern Wiltshire iNaturalist comparison, and live Spring 2027 forecast." />
+<meta name="twitter:image" content="https://timdaw37.github.io/marlborough-phenology/charts/fig4_marlborough_162yr_spring_index.png" />
 <style>
   :root {
     --bg: #f6f7f4;
@@ -48,6 +54,8 @@
     --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: clip; max-width: 100%; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
@@ -93,8 +101,8 @@
   .kpi-sub { font-size: 0.79rem; color: var(--muted); }
 
   .tabs {
-    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
-    margin-bottom: 16px; border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 6px; overflow-x: auto; padding-bottom: 6px;
+    margin-bottom: 16px; border-bottom: 1px solid var(--border); max-width: 100%;
   }
   .tab {
     padding: 8px 14px; border-radius: 8px 8px 0 0; border: 1px solid transparent;
@@ -134,6 +142,7 @@
   select {
     padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
     background: var(--surface); color: var(--text); font-size: 0.86rem; font-weight: 600;
+    max-width: 100%;
   }
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -182,22 +191,115 @@
   .bench-card h4 { margin: 0 0 4px; font-size: 0.9rem; }
   .bench-card p { margin: 4px 0; font-size: 0.81rem; color: var(--muted); }
   .bench-stat { font-weight: 700; color: var(--text); font-size: 0.84rem; }
+  .companion-kicker { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .companion-kicker a { font-weight: 700; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .hero-links a {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 6px 11px;
+    border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-size: 0.8rem; font-weight: 700;
+  }
+  .hero-links a:hover { background: var(--accent-soft); text-decoration: none; }
+  nav.site-nav {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    margin: 0 -20px 14px;
+  }
+  nav.site-nav .nav-inner {
+    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding: 8px 20px; scrollbar-width: thin;
+  }
+  nav.site-nav a {
+    flex: none; color: var(--text); text-decoration: none;
+    font-size: 0.78rem; font-weight: 700;
+    padding: 8px 11px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface);
+    min-height: 36px; display: inline-flex; align-items: center; white-space: nowrap;
+  }
+  nav.site-nav a:hover, nav.site-nav a:focus, nav.site-nav a.active {
+    background: var(--accent-soft); border-color: var(--accent); color: var(--accent); text-decoration: none;
+  }
+  nav.site-nav a.ext { color: var(--blue); }
+  .to-top {
+    position: fixed; right: 0.9rem; bottom: 0.9rem; z-index: 45; display: none;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font-size: 0.78rem; font-weight: 700; padding: 0.5rem 0.75rem;
+    border-radius: 999px; box-shadow: 0 4px 14px rgba(20, 32, 18, 0.18);
+  }
+  body.dark .to-top { color: #0b180e; }
+  .to-top.show { display: inline-block; }
+  .to-top:hover { filter: brightness(1.06); text-decoration: none; color: #fff; }
+  body.dark .to-top:hover { color: #0b180e; }
+  .section-anchor { scroll-margin-top: 68px; }
+  .table-wrap, .svg-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .scroll-cue { display: none; margin: 0 0 6px; color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+  td.wrap-cell, th.wrap-cell { white-space: normal; overflow-wrap: anywhere; }
+  img.zoomable { cursor: zoom-in; width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+  .zoom-hint { display: block; margin-top: 6px; color: var(--muted); font-size: 0.8rem; }
+  .static-chart { margin-top: 12px; }
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 80;
+    background: rgba(16, 28, 20, 0.88); align-items: center; justify-content: center;
+    padding: 1.2rem; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: min(96vw, 1400px); max-height: 92vh; width: auto; height: auto;
+    border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.35); background: #fff; cursor: zoom-out;
+  }
+  input[type="range"] { min-height: 28px; }
+  @media (max-width: 700px) {
+    .wrap { padding: 12px 12px 64px; }
+    nav.site-nav { margin: 0 -12px 12px; }
+    nav.site-nav .nav-inner { padding: 8px 12px; }
+    h1 { font-size: 1.28rem; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi { padding: 10px 11px; }
+    .kpi-val { font-size: 1.18rem; }
+    .slider-group { min-width: 0; width: 100%; }
+    .btn, .tab, .preset-btn, select { min-height: 40px; }
+    input[type="range"] { min-height: 36px; }
+    .svg-wrap svg { min-width: 640px; }
+    .scroll-cue { display: block; }
+    table { font-size: 0.78rem; }
+    th, td { padding: 6px 7px; }
+    #floraSearch { min-width: 0 !important; width: 100%; }
+    .card { padding: 13px 12px; }
+    .month-grid { grid-template-columns: 1fr 1fr; }
+    select { width: 100%; }
+    .wrap { overflow-x: clip; }
+    .kpi-grid { grid-template-columns: 1fr; }
+    #sources table, #sources thead, #sources tbody, #sources tr, #sources th, #sources td { display: block; width: 100%; }
+    #sources thead { display: none; }
+    #sources tr { border-bottom: 1px solid var(--border); padding: 8px 0 10px; }
+    #sources td { border: none; padding: 2px 0; }
+    #sources td:first-child { font-size: 0.86rem; }
+    #sources .scroll-cue { display: none; }
+  }
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
   <header>
     <div>
-      <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent);margin-bottom:4px;">
+      <div class="companion-kicker" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent);margin-bottom:4px;">
         <a href="https://sarsen.org/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Sarsen.org</a>
-        &nbsp;·&nbsp;
-        <a href="https://timdaw37.github.io/marlborough-weather/" target="_blank" rel="noopener noreferrer" style="color:var(--muted)">Companion: Marlborough Weather Archive (1865–2025) ↗</a>
+        <span style="color:var(--muted)">·</span>
+        <a href="https://timdaw37.github.io/marlborough-weather/" target="_blank" rel="noopener noreferrer">Marlborough Weather Archive (1865–2025) ↗</a>
+        <span style="color:var(--muted)">·</span>
+        <a href="https://timdaw37.github.io/marlborough-weather/modern-data-audit.html" target="_blank" rel="noopener noreferrer">Modern Data &amp; Splice Audit ↗</a>
       </div>
       <h1>Marlborough, Wiltshire — Phenology Explorer &amp; Spring 2027 Forecaster</h1>
       <p class="subtitle">
         Scan-verified Victorian &amp; Edwardian flowering dates (Rev. T. A. Preston 1865–1883 · E. Mawley's QJRMS reports, Marlborough obs. E. Meyrick 1891–1908)
         benchmarked against modern Wiltshire iNaturalist records (2015–2026), UK studies, and live Open-Meteo temperatures.
       </p>
+      <div class="hero-links">
+        <a href="https://timdaw37.github.io/marlborough-weather/" target="_blank" rel="noopener noreferrer">Marlborough Weather Archive (1865–2025)</a>
+        <a href="https://timdaw37.github.io/marlborough-weather/modern-data-audit.html" target="_blank" rel="noopener noreferrer">Modern Data &amp; Splice Audit</a>
+      </div>
     </div>
     <div class="header-actions">
       <button class="btn btn-primary" id="btnLiveRefresh" title="Fetch latest Marlborough daily observations &amp; 16-day forecast from Open-Meteo">
@@ -206,6 +308,22 @@
       <button class="btn" id="btnTheme">☾ Dark Mode</button>
     </div>
   </header>
+
+  <nav class="site-nav" aria-label="Phenology sections">
+    <div class="nav-inner">
+      <a href="#forecast" data-section="forecast">Forecast</a>
+      <a href="#index162" data-section="index162">162-Yr Index</a>
+      <a href="#species162" data-section="species162">Single-Species</a>
+      <a href="#inat" data-section="inat">Modern iNat</a>
+      <a href="#validation" data-section="validation">Validation</a>
+      <a href="#benchmarks" data-section="benchmarks">Benchmarks</a>
+      <a href="#flora" data-section="flora">128-Species Flora</a>
+      <a href="#downloads" data-section="downloads">Downloads</a>
+      <a href="#sources" data-section="sources">Sources</a>
+      <a class="ext" href="https://timdaw37.github.io/marlborough-weather/" target="_blank" rel="noopener noreferrer">Weather Archive</a>
+      <a class="ext" href="https://timdaw37.github.io/marlborough-weather/modern-data-audit.html" target="_blank" rel="noopener noreferrer">Modern Audit</a>
+    </div>
+  </nav>
 
   <div class="kpi-grid" id="kpiGrid"></div>
 
@@ -220,7 +338,7 @@
 
   <!-- TAB 1: SPRING 2027 FORECASTER -->
   <section class="panel active" id="tab-forecast">
-    <div class="card">
+    <div class="card section-anchor" id="forecast">
       <h2>Live Spring 2027 Flowering Forecast — Marlborough, Wiltshire (51.42°N, 1.74°W)</h2>
       <p class="card-sub">
         Blends actual observed Marlborough temperatures + 16-day Open-Meteo forecast with 1991–2020 daily climatology for future days in each species' 60-day pre-flowering forcing window.
@@ -255,6 +373,7 @@
         <span class="leg-item"><span class="leg-dot" style="background:var(--teal)"></span>Woodland Trust Nature's Calendar 2024 (UK)</span>
       </div>
 
+      <p class="scroll-cue">Swipe the chart sideways to read species names and dates.</p>
       <div class="svg-wrap" id="forecastChart"></div>
     </div>
 
@@ -289,12 +408,14 @@
 
   <!-- TAB 2: FULL 162-YEAR MARLBOROUGH RECORD (1865-2027) -->
   <section class="panel" id="tab-record162">
-    <div class="card">
+    <div class="card section-anchor" id="index162">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px;">
         <div>
           <h2 style="margin:0;">162-Year Marlborough Spring Index (1865–2027)</h2>
           <p class="card-sub" style="margin:2px 0 0;">
-            Continuous climate-reconstructed anomaly (days relative to 1865–1908 mean) across Marlborough's 6 strongest 30–37 yr spring indicators (Wood Anemone, Blackthorn, Garlic Mustard, Horse-chestnut, Hawthorn, Dog Rose), driven by Marlborough's unbroken 1865–2026 thermometer/HadUK-Grid series and overlaid with observed multi-species averages.
+            Continuous climate-reconstructed anomaly (days relative to 1865–1908 mean) across Marlborough's 6 strongest 30–37 yr spring indicators (Wood Anemone, Blackthorn, Garlic Mustard, Horse-chestnut, Hawthorn, Dog Rose), driven by the
+            <a href="https://timdaw37.github.io/marlborough-weather/" target="_blank" rel="noopener noreferrer">Marlborough Weather Archive (1865–2025)</a>
+            and overlaid with observed multi-species averages.
           </p>
         </div>
         <button class="btn btn-sm" id="dl162CsvBtn">⬇ Download 162-Yr Reconstruction CSV</button>
@@ -305,10 +426,23 @@
         <span class="leg-item"><span class="leg-dot" style="background:var(--red)"></span>Observed Archival Composite (1865–1908)</span>
         <span class="leg-item"><span class="leg-dot" style="background:var(--purple)"></span>Observed Wiltshire iNat Composite (2019–2026)</span>
       </div>
+      <div class="callout">
+        <strong>Temperature provenance (28 Dec 2026 audit).</strong>
+        From 1994 to 2025 the series is Met Office HadUK-Grid v1.3.2, the 1 km cell at Marlborough College: quality-controlled and gridded, not homogenised, then calibrated with a fixed <code>+0.013 °C</code> overlap offset (<code>~+0.01 °C</code>).
+        Against HadCET the 1993/94 splice is clean (<code>−0.04 °C</code> over 10 complete years either side, <code>p = 0.45</code>).
+        The real internal steps sit inside the College record (<code>+0.15 to +0.20 °C</code> from 1984; <code>+0.3 °C</code> Tmax jump in 1990–93).
+        Full note:
+        <a href="https://timdaw37.github.io/marlborough-weather/modern-data-audit.html" target="_blank" rel="noopener noreferrer">Modern Data &amp; Splice Audit</a>.
+      </div>
+      <p class="scroll-cue">Swipe the chart sideways to see the full 1865–2027 span.</p>
       <div class="svg-wrap" id="springIndex162Chart"></div>
+      <figure class="static-chart">
+        <img class="zoomable" loading="lazy" src="charts/fig4_marlborough_162yr_spring_index.png" alt="Marlborough 162-year spring flowering index, 1865–2027" width="1600" height="900" />
+        <figcaption class="zoom-hint">Static 162-year spring index chart. Click to enlarge.</figcaption>
+      </figure>
     </div>
 
-    <div class="card">
+    <div class="card section-anchor" id="species162">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
         <div>
           <h2 style="margin:0;">Single-Species 162-Year Trajectory (1865–2027)</h2>
@@ -331,13 +465,14 @@
         <span class="leg-item"><span class="leg-dot" style="background:var(--purple)"></span>Wiltshire iNat (2015–2026)</span>
         <span class="leg-item"><span class="leg-dot" style="background:var(--teal)"></span>Imported WT / Nature's Calendar</span>
       </div>
+      <p class="scroll-cue">Swipe the chart sideways to follow the full trajectory.</p>
       <div class="svg-wrap" id="species162Chart"></div>
     </div>
   </section>
 
   <!-- TAB 3: MODERN COMPARATORS -->
   <section class="panel" id="tab-comparators">
-    <div class="card">
+    <div class="card section-anchor" id="inat">
       <h2>Historical Marlborough (1865–1908) vs. Modern Wiltshire iNaturalist (2015–2026)</h2>
       <p class="card-sub">
         Tests whether modern Wiltshire flowering observations (within 35 km of Marlborough, Research-Grade, flowering-annotated where available) match the −5 to −15 day advances predicted solely from our 19th-century slopes and 1991–2020 Marlborough warming.
@@ -352,10 +487,11 @@
         <strong>Methodological note on citizen science vs. Marlborough College boys:</strong>
         Rev. Preston's boys actively hunted hedgerows daily for the single very first blossom around Marlborough (which G. J. Symons noted in <em>QJRMS</em> 1891 gave unusually prompt dates). By contrast, iNaturalist observers photograph flowers opportunistically across a wider 35 km Wiltshire radius, and observer effort grew sharply after 2018. Showing <em>both</em> the 2019–2026 annual earliest date and the 10th percentile / median avoids observer-effort illusions.
       </div>
+      <p class="scroll-cue">Swipe the chart sideways to compare historical and modern dates.</p>
       <div class="svg-wrap" id="comparatorDumbbell"></div>
     </div>
 
-    <div class="card">
+    <div class="card section-anchor" id="validation">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
         <div>
           <h2 style="margin:0;">Out-of-Sample Model Check (2015–2026): Historical Model vs. Observed Wiltshire iNat</h2>
@@ -369,11 +505,12 @@
         <span class="leg-item"><span class="leg-dot" style="background:var(--blue);opacity:0.65"></span>Wiltshire iNat 10th Percentile</span>
         <span class="leg-item"><span class="leg-dot" style="background:var(--teal)"></span>Nature's Calendar UK Mean (2023/24)</span>
       </div>
+      <p class="scroll-cue">Swipe the chart sideways to read each validation year.</p>
       <div class="svg-wrap" id="validationChart"></div>
       <div id="valNotes" class="status-pill" style="margin-top:6px;"></div>
     </div>
 
-    <div class="card">
+    <div class="card section-anchor" id="benchmarks">
       <h2>Published UK Phenology Benchmarks</h2>
       <p class="card-sub">Contextualising our Marlborough 1865–1908 slopes (−4.2 to −10.1 d/°C) and warming shifts against the canonical British records.</p>
       <div class="bench-grid" id="benchGrid"></div>
@@ -425,7 +562,7 @@
 
   <!-- TAB 5: ALL 128 MARLBOROUGH SPECIES -->
   <section class="panel" id="tab-flora128">
-    <div class="card">
+    <div class="card section-anchor" id="flora">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
           <h2 style="margin:0;">Complete 128-Species Marlborough Flora (1865–1908)</h2>
@@ -438,6 +575,7 @@
         <span class="leg-item"><span class="leg-dot" style="background:var(--accent)"></span>Preston 1865–73 Verified + 1874–83 Draft (11–19 yrs)</span>
         <span class="leg-item"><span class="leg-dot" style="background:var(--blue)"></span>Preston 1865–73 Scan-Verified (9 yrs)</span>
       </div>
+      <p class="scroll-cue">Swipe the scatter plot sideways to read the axes.</p>
       <div class="svg-wrap" id="flora128Scatter"></div>
     </div>
 
@@ -470,7 +608,7 @@
 
   <!-- TAB 6: DATA & SOURCES -->
   <section class="panel" id="tab-sources">
-    <div class="card">
+    <div class="card section-anchor" id="downloads">
       <h2>Backing CSV Downloads</h2>
       <p class="card-sub">All data displayed in this dashboard is backed by transparent CSV files in the project's <code>data/</code> folder and can also be exported directly below.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -488,8 +626,9 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card section-anchor" id="sources">
       <h2>Archival &amp; Modern Data Sources</h2>
+      <p class="scroll-cue">Swipe the table sideways to read every column.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Dataset / Source</th><th>Coverage</th><th>Method &amp; Provenance</th><th>Link</th></tr></thead>
@@ -498,7 +637,9 @@
             <tr><td><strong>MCNHS Reports (Preston)</strong></td><td>1874–1883 (10 yrs)</td><td>115 botanical pages visually read via contact sheets across 4 Internet Archive volumes</td><td><a href="https://archive.org/details/reportmarlborou00socigoog" target="_blank">Internet Archive (MCNHS)</a></td></tr>
             <tr><td><strong>QJRMS Phenological Reports (Mawley; obs. Meyrick)</strong></td><td>1891–1908 (18 yrs)</td><td>Compiled by Edward Mawley; Station: Marlborough, Wilts (480 ft), recorded by E. Meyrick, F.R.S.; visually read from printed Table I / III scans (Vols. 18–35)</td><td><a href="https://archive.org/search?query=Quarterly+Journal+Royal+Meteorological+Society+Phenological" target="_blank">Internet Archive (QJRMS)</a></td></tr>
             <tr><td><strong>Marlborough College Temps &amp; HadCET</strong></td><td>1865–1908</td><td>Direct Marlborough College monthly thermometer (1865–1883) + month-bias calibrated HadCET v2.1</td><td><a href="https://www.metoffice.gov.uk/hadobs/hadcet/" target="_blank">Met Office HadCET</a></td></tr>
-            <tr><td><strong>HadUK-Grid 1 km Monthly</strong></td><td>1961–2025</td><td>1 km Marlborough gridcell calibrated (+0.01 °C) to Marlborough College station for 1991–2020 normals</td><td><a href="https://www.metoffice.gov.uk/research/climate/maps-and-data/data/haduk-grid/haduk-grid" target="_blank">Met Office HadUK-Grid</a></td></tr>
+            <tr><td><strong>Marlborough Weather Archive</strong></td><td>1865–2025</td><td class="wrap-cell">Companion temperature and rainfall archive used for the 162-year spring reconstruction. College thermometers to 1993; HadUK-Grid 1 km cell from 1994.</td><td><a href="https://timdaw37.github.io/marlborough-weather/" target="_blank" rel="noopener noreferrer">Marlborough Weather Archive</a></td></tr>
+            <tr><td><strong>Modern Data &amp; Splice Audit</strong></td><td>28 Dec 2026</td><td class="wrap-cell">1994–2025 is Met Office HadUK-Grid v1.3.2 (1 km cell at Marlborough College, quality-controlled and gridded, not homogenised), calibrated with a fixed +0.013 °C overlap offset (~+0.01 °C). Against HadCET the 1993/94 splice is clean (−0.04 °C over 10 complete years either side, p = 0.45). Internal College steps: +0.15 to +0.20 °C from 1984; +0.3 °C Tmax jump in 1990–93.</td><td><a href="https://timdaw37.github.io/marlborough-weather/modern-data-audit.html" target="_blank" rel="noopener noreferrer">Modern Data Audit</a></td></tr>
+            <tr><td><strong>HadUK-Grid 1 km Monthly</strong></td><td>1994–2025</td><td class="wrap-cell">Met Office HadUK-Grid v1.3.2, 1 km cell at Marlborough College. Quality-controlled and gridded, not homogenised. Fixed overlap offset +0.013 °C (~+0.01 °C) from the College join. Not a modern College thermometer.</td><td><a href="https://www.metoffice.gov.uk/research/climate/maps-and-data/data/haduk-grid/haduk-grid" target="_blank" rel="noopener noreferrer">Met Office HadUK-Grid</a> · <a href="https://timdaw37.github.io/marlborough-weather/modern-data-audit.html" target="_blank" rel="noopener noreferrer">Audit</a></td></tr>
             <tr><td><strong>iNaturalist Wiltshire Phenology</strong></td><td>2015–2026</td><td>Hybrid Research-Grade filter around Marlborough: strictly Flowering-annotated (term 12=13) for woody trees/shrubs/climbers &amp; rosette herbs (excluding budburst/leaves); 35 km main-season RG for showy spring wildflowers. Mean annual earliest requires ≥5 obs/yr where available to avoid sparse-year bias.</td><td><a href="https://www.inaturalist.org/observations?lat=51.4183&lng=-1.7367&radius=35&quality_grade=research" target="_blank">iNaturalist API v1</a></td></tr>
             <tr><td><strong>Open-Meteo Daily Archive &amp; Forecast</strong></td><td>1991–Dec 2026+</td><td>Daily mean/max/min temperatures for Marlborough (51.4183, −1.7367), bias-aligned to HadUK-Grid 1991–2020</td><td><a href="https://open-meteo.com/" target="_blank">Open-Meteo API</a></td></tr>
           </tbody>
@@ -514,10 +655,17 @@
   Historical flowering dates: <em>Reports of the Marlborough College Natural History Society</em> (Rev. T. A. Preston, 1865–1883) and Edward Mawley's phenological reports in the <em>Quarterly Journal of the Royal Meteorological Society</em> (Marlborough station, E. Meyrick, 1891–1908), from Internet Archive scans (public domain).
   Modern observations: <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a> contributors; records carry the licence chosen by each observer (many are CC BY-NC).
   Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).
-  Temperatures: Met Office HadCET and HadUK-Grid.
+  Temperatures: <a href="https://timdaw37.github.io/marlborough-weather/" target="_blank" rel="noopener noreferrer">Marlborough Weather Archive (1865–2025)</a>
+  (College thermometers to 1993; HadUK-Grid v1.3.2 from 1994) and the
+  <a href="https://timdaw37.github.io/marlborough-weather/modern-data-audit.html" target="_blank" rel="noopener noreferrer">Modern Data &amp; Splice Audit</a>.
+  Met Office HadCET and HadUK-Grid.
   Published benchmarks: <a href="https://naturescalendar.woodlandtrust.org.uk/" target="_blank" rel="noopener">Woodland Trust <em>Nature's Calendar</em></a> and the <a href="https://jncc.gov.uk/our-work/ukbi-spring-index/" target="_blank" rel="noopener">JNCC UK Spring Index</a>.
 </footer>
 
+<a class="to-top" id="toTop" href="#top">Back to top</a>
+<div class="lightbox" id="lightbox" hidden>
+  <img alt="" />
+</div>
 <div class="tooltip" id="tooltip"></div>
 
 <script>
@@ -555,6 +703,21 @@ function addDaysISO(year, doyOffset) {
 function escHtml(s) {
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }
+function londonToday() {
+  return new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+}
+function addDaysISODate(iso, delta) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + delta));
+  return dt.toISOString().slice(0, 10);
+}
+function syncWeatherDatesFromMaps() {
+  const keys = Object.keys(state.dailyMap).sort();
+  if (!keys.length) return;
+  state.lastWeatherDate = keys[keys.length - 1];
+  const obs = keys.filter(k => state.srcMap[k] && state.srcMap[k] !== "open_meteo_forecast");
+  if (obs.length) state.lastObsDate = obs[obs.length - 1];
+}
 
 // --- App State ---
 const state = {
@@ -565,6 +728,7 @@ const state = {
   srcMap: Object.assign({}, BUNDLE.dec2026_src),
   lastObsDate: BUNDLE.last_obs_date,
   lastWeatherDate: BUNDLE.last_weather_date,
+  weatherLive: false,
   sortCol: "hist_mean",
   sortAsc: true,
   inatMode: "earliest",
@@ -653,7 +817,7 @@ function renderKPIs() {
     <div class="kpi">
       <div class="kpi-label">Live Marlborough Weather</div>
       <div class="kpi-val">${state.lastObsDate}</div>
-      <div class="kpi-sub">Observed thru ${state.lastObsDate} · Forecast thru ${state.lastWeatherDate}</div>
+      <div class="kpi-sub">${state.weatherLive ? "Live Open-Meteo" : "Baked snapshot, refreshing"} · observed thru ${state.lastObsDate} · forecast thru ${state.lastWeatherDate}</div>
     </div>
   `;
   const fInfo = BUNDLE.frost_1991_2026;
@@ -661,7 +825,7 @@ function renderKPIs() {
     ? ` &nbsp;|&nbsp; <strong>Marlborough Spring Air Frost (1991–2026):</strong> median last frost <strong>${fInfo.median_last_frost_date}</strong> (90th pct ${fInfo.p90_last_frost_date}, latest ${fInfo.latest_last_frost_date}).`
     : "";
   document.getElementById("weatherStatusLine").innerHTML =
-    `<strong>Weather blend active:</strong> Open-Meteo observed through <code>${state.lastObsDate}</code>, forecast through <code>${state.lastWeatherDate}</code>, remaining window days use 1991–2020 Marlborough climatology ${state.useMonthAnom ? "with custom monthly anomalies" : `(${fmtSigned(state.globalAnom,1," °C")} scenario)`}.${frostSummary}`;
+    `<strong>Weather blend active:</strong> ${state.weatherLive ? "Live Open-Meteo" : "Baked 8 Dec 2026 snapshot while live weather loads"} · observed through <code>${state.lastObsDate}</code>, forecast through <code>${state.lastWeatherDate}</code>, remaining window days use 1991–2020 Marlborough climatology ${state.useMonthAnom ? "with custom monthly anomalies" : `(${fmtSigned(state.globalAnom,1," °C")} scenario)`}.${frostSummary}`;
 }
 
 // --- TAB 1: Forecast Dumbbell Chart & Table ---
@@ -904,7 +1068,8 @@ function renderComparatorsTab() {
       <div class="bench-stat">${escHtml(b.headline_metric)}</div>
       <p><strong>Location &amp; Period:</strong> ${escHtml(b.location)} · ${escHtml(b.period)}</p>
       <p><strong>Relevance:</strong> ${escHtml(b.species_match)}</p>
-      <p><a href="${escHtml(b.url)}" target="_blank">Source / DOI ↗</a></p>
+      ${b.benchmark_id === "BUNTGEN_2022" ? `<p><strong>Caveat:</strong> the ~1 month / 26-day headline is inflated by a change in which species and seasons were recorded. The paper’s continuously recorded subset is 17 days earlier. Treat Büntgen as evidence of a large advance, not as a single-month figure that can be turned into a spring temperature.</p>` : ""}
+      <p><a href="${escHtml(b.url)}" target="_blank" rel="noopener noreferrer">Source / DOI ↗</a></p>
     </div>
   `).join("");
 }
@@ -1206,6 +1371,38 @@ function switchTab(tabName) {
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabName));
 }
 
+const SECTION_NAV = {
+  forecast: { tab: "forecast", id: "forecast" },
+  index162: { tab: "record162", id: "index162" },
+  species162: { tab: "record162", id: "species162" },
+  inat: { tab: "comparators", id: "inat" },
+  validation: { tab: "comparators", id: "validation" },
+  benchmarks: { tab: "comparators", id: "benchmarks" },
+  flora: { tab: "flora128", id: "flora" },
+  downloads: { tab: "sources", id: "downloads" },
+  sources: { tab: "sources", id: "sources" },
+};
+
+function renderTabContents(tabName) {
+  if (tabName === "record162") render162Tab();
+  if (tabName === "comparators") renderComparatorsTab();
+  if (tabName === "species") { renderSpeciesTab(); renderForestTab(); }
+  if (tabName === "flora128") renderFlora128Tab();
+}
+
+function goToSection(key, updateHash = true) {
+  const spec = SECTION_NAV[key];
+  if (!spec) return;
+  switchTab(spec.tab);
+  renderTabContents(spec.tab);
+  document.querySelectorAll("nav.site-nav a[data-section]").forEach(a => {
+    a.classList.toggle("active", a.dataset.section === key);
+  });
+  const el = document.getElementById(spec.id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (updateHash) history.replaceState(null, "", "#" + key);
+}
+
 // --- CSV Exports ---
 function downloadCsv(filename, headers, rows) {
   const esc = v => {
@@ -1254,9 +1451,8 @@ async function refreshLiveWeather(silent = false) {
   const btn = document.getElementById("btnLiveRefresh");
   if (!silent) { btn.disabled = true; btn.textContent = "⏳ Fetching Open-Meteo…"; }
   try {
-    const today = new Date();
-    const todayStr = today.toISOString().slice(0, 10);
-    const archEnd = new Date(today.getTime() - 3 * 86400000).toISOString().slice(0, 10);
+    const todayStr = londonToday();
+    const archEnd = addDaysISODate(todayStr, -3);
     const [archRes, fcRes] = await Promise.allSettled([
       fetchWithTimeout(`https://archive-api.open-meteo.com/v1/archive?latitude=51.4183&longitude=-1.7367&start_date=2026-11-25&end_date=${archEnd}&daily=temperature_2m_mean&timezone=Europe%2FLondon`, 8000),
       fetchWithTimeout(`https://api.open-meteo.com/v1/forecast?latitude=51.4183&longitude=-1.7367&past_days=10&forecast_days=16&daily=temperature_2m_mean&timezone=Europe%2FLondon`, 8000),
@@ -1281,9 +1477,8 @@ async function refreshLiveWeather(silent = false) {
         }
       });
     }
-    const keys = Object.keys(state.dailyMap).sort();
-    state.lastWeatherDate = keys[keys.length - 1];
-    state.lastObsDate = keys.filter(k => state.srcMap[k] !== "open_meteo_forecast").pop() || todayStr;
+    syncWeatherDatesFromMaps();
+    state.weatherLive = true;
     renderForecastTab();
     renderSpeciesTab();
     if (!silent) {
@@ -1562,12 +1757,49 @@ function init() {
   document.querySelectorAll(".tab").forEach(t => {
     t.addEventListener("click", () => {
       switchTab(t.dataset.tab);
-      if (t.dataset.tab === "record162") render162Tab();
-      if (t.dataset.tab === "comparators") renderComparatorsTab();
-      if (t.dataset.tab === "species") { renderSpeciesTab(); renderForestTab(); }
-      if (t.dataset.tab === "flora128") renderFlora128Tab();
+      renderTabContents(t.dataset.tab);
     });
   });
+  document.querySelectorAll("nav.site-nav a[data-section]").forEach(a => {
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      goToSection(a.dataset.section);
+    });
+  });
+  const toTop = document.getElementById("toTop");
+  if (toTop) {
+    const syncTop = () => toTop.classList.toggle("show", window.scrollY > 600);
+    window.addEventListener("scroll", syncTop, { passive: true });
+    syncTop();
+  }
+  (function () {
+    const box = document.getElementById("lightbox");
+    if (!box) return;
+    const pic = box.querySelector("img");
+    function openLb(img) {
+      pic.src = img.currentSrc || img.src;
+      pic.alt = img.alt || "";
+      box.hidden = false;
+      box.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLb() {
+      box.classList.remove("open");
+      box.hidden = true;
+      pic.removeAttribute("src");
+      document.body.style.overflow = "";
+    }
+    document.querySelectorAll("img.zoomable").forEach(img => {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.addEventListener("click", () => openLb(img));
+      img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(img); } });
+    });
+    box.addEventListener("click", closeLb);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+  })();
+  const initialHash = (location.hash || "").replace(/^#/, "");
+  if (SECTION_NAV[initialHash]) goToSection(initialHash, false);
 
   const slider = document.getElementById("anomSlider");
   const setGlobalAnom = v => {
@@ -1685,6 +1917,8 @@ function init() {
   renderSpeciesTab();
   renderForestTab();
   renderFlora128Tab();
+  syncWeatherDatesFromMaps();
+  renderForecastTab();
   // Silently pull latest Open-Meteo temperatures on load (8s timeout, safe offline fallback)
   refreshLiveWeather(true);
 }
